@@ -1,0 +1,28 @@
+FROM nvidia/cuda:12.1-runtime-ubuntu22.04
+
+# Install Python and system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 \
+    python3.12-venv \
+    python3-pip \
+    ffmpeg \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Make python3.12 the default
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1 \
+    && update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+WORKDIR /app
+
+# Copy project files
+COPY pyproject.toml README.md whisper_fancy.py ./
+
+# Install dependencies with CUDA support
+ENV UV_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu121
+RUN uv sync --no-dev
+
+ENTRYPOINT ["uv", "run", "whisper-fancy"]

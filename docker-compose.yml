@@ -1,0 +1,26 @@
+services:
+  whisper-fancy:
+    build: .
+    volumes:
+      - ./data:/data
+      - whisper-cache:/root/.cache/huggingface
+    working_dir: /data
+
+  whisper-fancy-cuda:
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    volumes:
+      - ./data:/data
+      - whisper-cache:/root/.cache/huggingface
+    working_dir: /data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  whisper-cache:
