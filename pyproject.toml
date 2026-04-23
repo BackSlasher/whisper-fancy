@@ -15,10 +15,14 @@ dependencies = [
     "numpy>=1.24.0",
     "soundfile>=0.12.0",
     "librosa>=0.10.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
 ]
 
 [project.scripts]
 whisper-fancy = "whisper_fancy:main"
+whisper-fancy-web = "whisper_fancy_web:main"
 
 [tool.uv]
 package = true

@@ -12,7 +12,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 WORKDIR /app
 
 # Copy project files
-COPY pyproject.toml README.md whisper_fancy.py ./
+COPY pyproject.toml README.md whisper_fancy.py whisper_fancy_web.py ./
 
 # Install dependencies
 RUN uv sync --no-dev
@@ -22,4 +22,6 @@ RUN uv sync --no-dev
 # RUN uv run python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu')"
 # RUN uv run python -c "from speechbrain.inference.speaker import EncoderClassifier; EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb')"
 
-ENTRYPOINT ["uv", "run", "whisper-fancy"]
+# Default to CLI mode
+ENTRYPOINT ["uv", "run"]
+CMD ["whisper-fancy", "--help"]

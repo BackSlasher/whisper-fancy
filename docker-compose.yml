@@ -1,12 +1,20 @@
 services:
-  whisper-fancy:
+  web:
+    build: .
+    command: ["whisper-fancy-web", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - whisper-cache:/root/.cache/huggingface
+
+  cli:
     build: .
     volumes:
       - ./data:/data
       - whisper-cache:/root/.cache/huggingface
     working_dir: /data
 
-  whisper-fancy-cuda:
+  cli-cuda:
     build:
       context: .
       dockerfile: Dockerfile.cuda
@@ -14,6 +22,23 @@ services:
       - ./data:/data
       - whisper-cache:/root/.cache/huggingface
     working_dir: /data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  web-cuda:
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    command: ["whisper-fancy-web", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - whisper-cache:/root/.cache/huggingface
     deploy:
       resources:
         reservations:
