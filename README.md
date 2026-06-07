@@ -15,15 +15,14 @@ Transcribe audio files with speaker diarization (who said what).
 ### Docker (recommended)
 
 ```bash
-# Build
-docker build -t whisper-fancy .
-
-# Run
-docker run -v $(pwd):/data whisper-fancy /data/audio.mp3
+# Place audio files in ./data, then:
+docker compose run --rm cli whisper-fancy /data/audio.mp3
 
 # With GPU
-docker build -f Dockerfile.cuda -t whisper-fancy:cuda .
-docker run --gpus all -v $(pwd):/data whisper-fancy:cuda /data/audio.mp3
+docker compose run --rm cli-cuda whisper-fancy /data/audio.mp3
+
+# Save output to file
+docker compose run --rm cli whisper-fancy -o /data/audio.txt /data/audio.mp3
 ```
 
 ### Local

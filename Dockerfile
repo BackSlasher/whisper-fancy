@@ -22,6 +22,6 @@ RUN uv sync --no-dev
 # RUN uv run python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu')"
 # RUN uv run python -c "from speechbrain.inference.speaker import EncoderClassifier; EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb')"
 
-# Default to CLI mode
-ENTRYPOINT ["uv", "run"]
+# Default to CLI mode - use --project so it works from any working directory
+ENTRYPOINT ["uv", "run", "--project", "/app"]
 CMD ["whisper-fancy", "--help"]
